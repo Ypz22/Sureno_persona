@@ -19,7 +19,7 @@ Fecha: 2026-12-01. Los resultados HTTP siguientes fueron ejecutados por Jefferso
 
 | Comprobación | Comando | Resultado |
 |---|---|---|
-| Unitarias | `npm test -- --runInBand` | 3 suites aprobadas, 5 pruebas aprobadas. |
+| Unitarias | `npm test -- --runInBand` | 3 suites aprobadas, 12 pruebas aprobadas (10 de PersonaService: C01–C10). |
 | Build | `npm run build` | Exit code 0. |
 | Lint | `npm run lint` | Exit code 0. |
 

@@ -1,0 +1,11 @@
+﻿caso,metodo,escenario,mock_repositorio,resultado_esperado,asercion_principal
+C01,create,Registro correcto,create devuelve Persona; save resuelve Persona,Retorna la Persona creada.,"Comprueba que create recibe el DTO, save recibe la entidad y el resultado coincide con Persona."
+C02,create,Identificación duplicada,save rechaza con QueryFailedError y código PostgreSQL 23505,Rechaza con ConflictException.,Comprueba el rechazo por identificación duplicada.
+C03,findAll,Listado de personas,find resuelve una lista de personas,Retorna la lista recibida.,Comprueba que el resultado contiene la lista.
+C04,findOne,UUID existente,findOneBy resuelve Persona,Retorna la Persona encontrada.,Comprueba la búsqueda por id_persona y el resultado.
+C05,update,Actualización de una Persona existente,findOneBy encuentra Persona; save resuelve Persona actualizada,Retorna la Persona con el dato actualizado.,Comprueba el teléfono actualizado y la entidad guardada.
+C06,findOne,UUID inexistente,findOneBy devuelve null,Rechaza con NotFoundException.,Comprueba la excepción y búsqueda con id_persona.
+C07,update,Actualizar Persona inexistente,findOneBy devuelve null,Rechaza con NotFoundException y no guarda.,Comprueba el rechazo y que save no fue llamado.
+C08,update,Identificación duplicada al actualizar,findOneBy encuentra Persona; save rechaza con código 23505,Rechaza con ConflictException.,Comprueba el rechazo por duplicidad durante la actualización.
+C09,remove,Eliminar Persona existente,findOneBy encuentra Persona; remove resuelve,Elimina físicamente la Persona.,Comprueba que remove recibe la Persona encontrada.
+C10,remove,Eliminar Persona inexistente,findOneBy devuelve null,Rechaza con NotFoundException y no elimina.,Comprueba el rechazo y que remove no fue llamado.

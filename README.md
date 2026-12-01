@@ -46,10 +46,10 @@ Flujo previsto: commit inicial en `master`, ramas `pruebas` y `desarrollo`, trab
 
 ## Pruebas realizadas
 
-- Jest: 3 suites y 5 pruebas aprobadas.
+- Jest: 3 suites y 12 pruebas aprobadas (10 de PersonaService).
 - `npm run build`: correcto.
 - `npm run lint`: correcto.
 - API comprobada con `curl`: POST 201; listado, consulta y PATCH 200; correo inválido 400; DELETE 200 y consulta tras eliminar 404.
 - PostgreSQL 17 en Docker Compose aparece saludable y se verificó la existencia de las cuatro tablas.
 - `pg_dump` generó `database/01_schema.sql` (5.0 KB). La consulta de conteo posterior al DELETE devolvió 0.
-- Evidencias detalladas: `database/evidencias.md`.
+- Laboratorio 02, matriz, cobertura y regresión: `docs/lab02_evidencias.md`. Evidencias del Laboratorio 01: `database/evidencias.md`.
