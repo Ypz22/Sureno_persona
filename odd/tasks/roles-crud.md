@@ -19,7 +19,7 @@ Implementar el CRUD REST de roles en el backend NestJS, de forma independiente d
 - CodeGraph no disponible: falta `.codegraph/` y `gentle-ai codegraph init` no existe en el entorno; se usó la exploración de archivos permitida.
 - Espejo Engram pendiente: el CLI no reconoce el proyecto `sureno_persona`; el guardado anterior también falló al abrir el lock en `/home/luissagnay/.engram/` por permisos de solo lectura.
 - ROL-1: no se ejecutaron pruebas por instrucción inicial del usuario. Para ROL-2, runner confirmado: Jest (`backend/package.json`); tarea solo de cobertura sobre comportamiento ya implementado, sin cambios a código productivo.
-- Forecast inicial ROL-1: 220 líneas; total actual observado: 166. ROL-2: 204 líneas estimadas (186 de spec + 18 de actualización del documento); acumulado proyectado: ~370, bajo el umbral aproximado de 400. Estrategia de entrega: `ask-on-risk` (default).
+- Forecast inicial ROL-1: 220 líneas; total observado: 166. ROL-2 registró 206 líneas (200 inserciones y 6 eliminaciones); acumulado de los dos commits de trabajo: 372, bajo el umbral aproximado de 400. Estrategia de entrega: `ask-on-risk` (default).
 
 ## Criterios de aceptación
 
@@ -43,8 +43,8 @@ Implementar el CRUD REST de roles en el backend NestJS, de forma independiente d
   - Verificación prevista: `npm test -- --runInBand src/roles/roles.service.spec.ts` desde `backend`.
   - Resultado: 13 casos cubren operaciones CRUD, errores 404/409 y propagación de errores de persistencia; no se modificó código productivo.
   - Verificación observada: la spec de roles pasó (13/13); la suite unitaria bajo `src` pasó (2 suites, 23/23).
-  - Evidencia/commit: pendiente.
+  - Evidencia/commit: `d72726f` (`test: cover roles service with Jest`), 200 inserciones y 6 eliminaciones.
 
 ## Progreso y siguiente paso
 
-ROL-1 permanece completa en `8ed6513`. ROL-2 está implementada y las pruebas unitarias de `src` pasan. Próximo paso: registrar el commit de pruebas y sincronizar este documento en Engram; el CLI no reconoce un proyecto `sureno_persona` y su almacenamiento local no permitió la escritura en el intento anterior.
+ROL-1 permanece completa en `8ed6513`; ROL-2 está completa en `d72726f`. Las pruebas unitarias de `src` pasan (23/23). El espejo Engram sigue pendiente por la falta de un proyecto `sureno_persona` registrado y el permiso de solo lectura del almacenamiento local.
