@@ -30,13 +30,13 @@ Implementar el CRUD REST de roles en el backend NestJS, de forma independiente d
 
 ## Tareas
 
-- [ ] ROL-1 — Implementar el CRUD independiente y alinear el esquema conceptual/SQL.
+- [x] ROL-1 — Implementar el CRUD independiente y alinear el esquema conceptual/SQL.
   - Ruta: delegated direct (mapeo de 5+ archivos y escritura de múltiples archivos no triviales).
   - Verificación prevista: inspección del diff y `npm run build` en `backend`; no ejecutar pruebas.
   - Resultado: CRUD independiente implementado; esquema SQL y diagrama conceptual alineados. Se conserva `nombre` único; `codigo` no es único. La eliminación responde 409 si el rol está asignado mediante `usuario_rol`.
   - Verificación observada: `npm run build` en `backend` terminó con código 0; `git diff --check` terminó con código 0. Pruebas no ejecutadas por instrucción del usuario.
-  - Evidencia/commit: pendiente.
+  - Evidencia/commit: `8ed6513` (`feat: add independent roles CRUD`), 161 inserciones y 5 eliminaciones (166 líneas de cambio registradas por Git).
 
 ## Progreso y siguiente paso
 
-Exploración completada; CRUD Persona usa TypeORM con repositorio, DTOs con `class-validator` y UUID pipe. ROL-1 está implementada y su build/verificación de diff pasó. Siguiente paso: registrar el commit de la unidad y reflejar el documento actualizado en Engram si el directorio de datos está disponible.
+Exploración completada; CRUD Persona usa TypeORM con repositorio, DTOs con `class-validator` y UUID pipe. ROL-1 está implementada, compilada y registrada en el commit indicado. Próximo paso: sincronizar este documento con Engram cuando sus permisos permitan la escritura.
