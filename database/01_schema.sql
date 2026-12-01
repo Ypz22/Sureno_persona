@@ -72,9 +72,9 @@ CREATE TABLE public.persona (
 
 CREATE TABLE public.rol (
     id_rol uuid DEFAULT gen_random_uuid() NOT NULL,
-    nombre character varying(50) NOT NULL,
-    descripcion character varying(255),
-    estado boolean DEFAULT true NOT NULL
+    codigo character varying(40) NOT NULL,
+    nombre character varying(80) NOT NULL,
+    descripcion text
 );
 
 
@@ -206,4 +206,3 @@ ALTER TABLE ONLY public.usuario_rol
 --
 
 \unrestrict hbpnToO7zBL5IqQeO2WELoSuEukeXN32jjwn2X4Y6CxOhG9YJjl0dssPKwo4wcU
-

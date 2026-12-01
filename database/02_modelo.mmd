@@ -13,7 +13,7 @@ erDiagram
   LIBRO ||--o{ RESERVA : reservado
   PERSONA { UUID id_persona PK; VARCHAR nombres; VARCHAR apellidos; VARCHAR identificacion UK; VARCHAR correo; VARCHAR telefono; BOOLEAN estado }
   USUARIO { UUID id_usuario PK; UUID id_persona FK_UK; VARCHAR username UK; VARCHAR password_hash; BOOLEAN estado; TIMESTAMP fecha_creacion }
-  ROL { UUID id_rol PK; VARCHAR nombre UK; VARCHAR descripcion; BOOLEAN estado }
+  ROL { UUID id_rol PK; VARCHAR(40) codigo; VARCHAR(80) nombre UK; TEXT descripcion opcional }
   USUARIO_ROL { UUID id_usuario_rol PK; UUID id_usuario FK; UUID id_rol FK; TIMESTAMP fecha_asignacion; BOOLEAN estado; UNIQUE pareja_usuario_rol }
   AUTOR { UUID id_autor PK; VARCHAR nombres; VARCHAR apellidos; VARCHAR nacionalidad; BOOLEAN estado }
   LIBRO { UUID id_libro PK; VARCHAR titulo; VARCHAR isbn UK; INTEGER anio_publicacion; VARCHAR editorial; UUID id_categoria FK; BOOLEAN estado }
