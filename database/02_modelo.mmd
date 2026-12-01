@@ -1,0 +1,25 @@
+erDiagram
+  PERSONA ||--o| USUARIO : "puede tener"
+  USUARIO ||--o{ USUARIO_ROL : recibe
+  ROL ||--o{ USUARIO_ROL : asignado
+  LIBRO ||--o{ EJEMPLAR : contiene
+  LIBRO ||--o{ LIBRO_AUTOR : atribuido
+  AUTOR ||--o{ LIBRO_AUTOR : escribe
+  CATEGORIA ||--o{ LIBRO : clasifica
+  USUARIO ||--o{ PRESTAMO : realiza
+  EJEMPLAR ||--o{ PRESTAMO : prestado
+  PRESTAMO ||--o| DEVOLUCION : registra
+  USUARIO ||--o{ RESERVA : solicita
+  LIBRO ||--o{ RESERVA : reservado
+  PERSONA { UUID id_persona PK; VARCHAR nombres; VARCHAR apellidos; VARCHAR identificacion UK; VARCHAR correo; VARCHAR telefono; BOOLEAN estado }
+  USUARIO { UUID id_usuario PK; UUID id_persona FK_UK; VARCHAR username UK; VARCHAR password_hash; BOOLEAN estado; TIMESTAMP fecha_creacion }
+  ROL { UUID id_rol PK; VARCHAR nombre UK; VARCHAR descripcion; BOOLEAN estado }
+  USUARIO_ROL { UUID id_usuario_rol PK; UUID id_usuario FK; UUID id_rol FK; TIMESTAMP fecha_asignacion; BOOLEAN estado; UNIQUE pareja_usuario_rol }
+  AUTOR { UUID id_autor PK; VARCHAR nombres; VARCHAR apellidos; VARCHAR nacionalidad; BOOLEAN estado }
+  LIBRO { UUID id_libro PK; VARCHAR titulo; VARCHAR isbn UK; INTEGER anio_publicacion; VARCHAR editorial; UUID id_categoria FK; BOOLEAN estado }
+  EJEMPLAR { UUID id_ejemplar PK; UUID id_libro FK; VARCHAR codigo_inventario UK; VARCHAR estado; VARCHAR ubicacion }
+  LIBRO_AUTOR { UUID id_libro_autor PK; UUID id_libro FK; UUID id_autor FK }
+  CATEGORIA { UUID id_categoria PK; VARCHAR nombre UK; VARCHAR descripcion; BOOLEAN estado }
+  PRESTAMO { UUID id_prestamo PK; UUID id_usuario REF; UUID id_ejemplar REF; TIMESTAMP fecha_prestamo; TIMESTAMP fecha_vencimiento; VARCHAR estado }
+  DEVOLUCION { UUID id_devolucion PK; UUID id_prestamo FK_UK; TIMESTAMP fecha_devolucion; TEXT observaciones }
+  RESERVA { UUID id_reserva PK; UUID id_usuario REF; UUID id_libro REF; TIMESTAMP fecha_reserva; VARCHAR estado }
