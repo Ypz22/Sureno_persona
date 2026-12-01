@@ -9,16 +9,17 @@ Implementar el CRUD REST de roles en el backend NestJS, de forma independiente d
 - Añadir entidad, DTOs, servicio, controlador y módulo de roles; registrar el módulo en la aplicación.
 - Alinear el modelo conceptual y el esquema SQL para los campos solicitados.
 - No relacionar roles con Persona.
-- No añadir ni ejecutar pruebas en esta entrega, por instrucción del usuario.
+- ROL-1 se entregó sin pruebas, por la instrucción inicial del usuario.
+- Añadir ahora pruebas unitarias Jest para el servicio de roles, por autorización explícita posterior.
 - No cambiar flujos de persona ni implementar migraciones destructivas.
 
 ## Ruta y configuración
 
 - Ruta: delegated direct. El mapeo requirió inspeccionar 5+ archivos; el writer se delega porque el cambio toca varios archivos no triviales.
 - CodeGraph no disponible: falta `.codegraph/` y `gentle-ai codegraph init` no existe en el entorno; se usó la exploración de archivos permitida.
-- Espejo Engram pendiente: `engram save` no pudo abrir el lock en `/home/luissagnay/.engram/` por permisos de solo lectura.
-- TDD para esta entrega: no ejecutar pruebas por instrucción explícita del usuario. Runner del proyecto identificado como Jest (`backend/package.json`); no se usará en esta tarea.
-- Forecast inicial: ~220 líneas agregadas/eliminadas de autoría, excluyendo archivos generados. Estrategia de entrega: `ask-on-risk` (default); umbral aproximado: 400 líneas.
+- Espejo Engram pendiente: el CLI no reconoce el proyecto `sureno_persona`; el guardado anterior también falló al abrir el lock en `/home/luissagnay/.engram/` por permisos de solo lectura.
+- ROL-1: no se ejecutaron pruebas por instrucción inicial del usuario. Para ROL-2, runner confirmado: Jest (`backend/package.json`); tarea solo de cobertura sobre comportamiento ya implementado, sin cambios a código productivo.
+- Forecast inicial ROL-1: 220 líneas; total actual observado: 166. ROL-2: 204 líneas estimadas (186 de spec + 18 de actualización del documento); acumulado proyectado: ~370, bajo el umbral aproximado de 400. Estrategia de entrega: `ask-on-risk` (default).
 
 ## Criterios de aceptación
 
@@ -26,7 +27,7 @@ Implementar el CRUD REST de roles en el backend NestJS, de forma independiente d
 - El UUID se valida en la ruta; los DTOs validan longitudes máximas de código y nombre y permiten descripción opcional.
 - La persistencia usa TypeORM y el esquema coincide con el modelo solicitado; ningún vínculo con Persona.
 - El módulo queda registrado en `AppModule`.
-- No se crean ni ejecutan pruebas.
+- Se añaden pruebas unitarias del servicio para éxito, errores 404/409 y propagación de errores de base de datos.
 
 ## Tareas
 
@@ -36,7 +37,14 @@ Implementar el CRUD REST de roles en el backend NestJS, de forma independiente d
   - Resultado: CRUD independiente implementado; esquema SQL y diagrama conceptual alineados. Se conserva `nombre` único; `codigo` no es único. La eliminación responde 409 si el rol está asignado mediante `usuario_rol`.
   - Verificación observada: `npm run build` en `backend` terminó con código 0; `git diff --check` terminó con código 0. Pruebas no ejecutadas por instrucción del usuario.
   - Evidencia/commit: `8ed6513` (`feat: add independent roles CRUD`), 161 inserciones y 5 eliminaciones (166 líneas de cambio registradas por Git).
+- [x] ROL-2 — Añadir pruebas unitarias Jest del servicio de roles.
+  - Ruta: direct inline (un archivo de prueba, patrón existente identificado por mapeo delegado; sin cambios productivos).
+  - Configuración: Jest 29 + ts-jest; cubrir create, findAll, findOne/404, update/404/409, remove/409 y propagación de errores SQL.
+  - Verificación prevista: `npm test -- --runInBand src/roles/roles.service.spec.ts` desde `backend`.
+  - Resultado: 13 casos cubren operaciones CRUD, errores 404/409 y propagación de errores de persistencia; no se modificó código productivo.
+  - Verificación observada: la spec de roles pasó (13/13); la suite unitaria bajo `src` pasó (2 suites, 23/23).
+  - Evidencia/commit: pendiente.
 
 ## Progreso y siguiente paso
 
-Exploración completada; CRUD Persona usa TypeORM con repositorio, DTOs con `class-validator` y UUID pipe. ROL-1 está implementada, compilada y registrada en el commit indicado. Próximo paso: sincronizar este documento con Engram cuando sus permisos permitan la escritura.
+ROL-1 permanece completa en `8ed6513`. ROL-2 está implementada y las pruebas unitarias de `src` pasan. Próximo paso: registrar el commit de pruebas y sincronizar este documento en Engram; el CLI no reconoce un proyecto `sureno_persona` y su almacenamiento local no permitió la escritura en el intento anterior.
