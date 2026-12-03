@@ -41,6 +41,11 @@ describe('PersonaService', () => {
     return new QueryFailedError('INSERT INTO persona', [], driverError);
   };
 
+  const otherQueryError = () => {
+    const driverError = Object.assign(new Error('foreign key violation'), { code: '23503' });
+    return new QueryFailedError('INSERT INTO persona', [], driverError);
+  };
+
   beforeEach(async () => {
     jest.clearAllMocks();
     Object.assign(persona, {
@@ -84,6 +89,22 @@ describe('PersonaService', () => {
 
     // Assert
     await expect(result).rejects.toBeInstanceOf(ConflictException);
+  });
+
+  it('C02a: vuelve a propagar errores inesperados al crear', async () => {
+    const error = new Error('database unavailable');
+    repo.create.mockReturnValue(persona);
+    repo.save.mockRejectedValue(error);
+
+    await expect(service.create(createPersonaDto)).rejects.toBe(error);
+  });
+
+  it('C02b: vuelve a propagar errores de consulta que no son duplicados al crear', async () => {
+    const error = otherQueryError();
+    repo.create.mockReturnValue(persona);
+    repo.save.mockRejectedValue(error);
+
+    await expect(service.create(createPersonaDto)).rejects.toBe(error);
   });
 
   it('C03: devuelve el listado de personas', async () => {
@@ -158,6 +179,22 @@ describe('PersonaService', () => {
 
     // Assert
     await expect(result).rejects.toBeInstanceOf(ConflictException);
+  });
+
+  it('C08a: vuelve a propagar errores inesperados al actualizar', async () => {
+    const error = new Error('database unavailable');
+    repo.findOneBy.mockResolvedValue(persona);
+    repo.save.mockRejectedValue(error);
+
+    await expect(service.update(persona.id_persona, { telefono: '0989898980' })).rejects.toBe(error);
+  });
+
+  it('C08b: vuelve a propagar errores de consulta que no son duplicados al actualizar', async () => {
+    const error = otherQueryError();
+    repo.findOneBy.mockResolvedValue(persona);
+    repo.save.mockRejectedValue(error);
+
+    await expect(service.update(persona.id_persona, { telefono: '0989898980' })).rejects.toBe(error);
   });
 
   it('C09: elimina físicamente una persona existente', async () => {

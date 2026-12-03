@@ -1,10 +1,5 @@
 name: CI - Backend Persona
-on:
-    push:
-        branches: [desarrollo, pruebas, master]
-    pull_request:
-        branches: [pruebas, master]
-    workflow_dispatch:
+on: [push, pull_request, workflow_dispatch]
 permissions:
     contents: read
 jobs:
@@ -33,5 +28,5 @@ jobs:
               uses: actions/upload-artifact@v4
               with:
                   name: cobertura-persona
-                  path: backend/coverage/
+                  path: coverage/
                   if-no-files-found: warn
