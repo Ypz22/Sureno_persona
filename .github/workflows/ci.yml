@@ -31,8 +31,8 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      - name: Pruebas Jest y cobertura de PersonaService
-        run: npm test -- --runInBand --coverage --collectCoverageFrom=src/persona/persona.service.ts
+      - name: Pruebas unitarias y cobertura de PersonaService
+        run: npm run test:unit -- --coverage --collectCoverageFrom=src/persona/persona.service.ts
 
       - name: Compilar backend NestJS
         run: npm run build
