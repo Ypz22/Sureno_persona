@@ -76,7 +76,7 @@ describe('PersonaService', () => {
     // Assert
     expect(repo.create).toHaveBeenCalledWith(createPersonaDto);
     expect(repo.save).toHaveBeenCalledWith(persona);
-    expect(result).toEqual({ ...persona, nombres: 'ASSERTION_TEMPORAL_INCORRECTA' });
+    expect(result).toEqual(persona);
   });
 
   it('C02: rechaza una identificación duplicada al crear', async () => {
