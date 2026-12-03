@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { PersonaModule } from './persona/persona.module';
+import { RolModule } from './rol/rol.module';
+import { UsuarioRolModule } from './usuario-rol/usuario-rol.module';
 
 @Module({
   imports: [
@@ -20,6 +22,8 @@ import { PersonaModule } from './persona/persona.module';
       }),
     }),
     PersonaModule,
+    RolModule,
+    UsuarioRolModule,
   ],
 })
 export class AppModule {}
