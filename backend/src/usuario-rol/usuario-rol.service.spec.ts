@@ -74,4 +74,29 @@ describe('UsuarioRolService', () => {
     repo.create.mockReturnValue(assignment); repo.save.mockRejectedValue(repositoryError);
     await expect(service.create(dto)).rejects.toBe(repositoryError);
   });
+
+  it('UR12: propaga errores SQL no relacionados con restricciones al crear', async () => {
+    const error = dbError('08006');
+    repo.create.mockReturnValue(assignment);
+    repo.save.mockRejectedValue(error);
+    await expect(service.create(dto)).rejects.toBe(error);
+  });
+
+  it.each([
+    [dbError('23505'), ConflictException],
+    [dbError('23503'), BadRequestException],
+  ])('UR13: traduce restricciones PostgreSQL al actualizar (%s)', async (error, exception) => {
+    repo.findOneBy.mockResolvedValue(assignment);
+    repo.save.mockRejectedValue(error);
+    await expect(service.update(assignment.id_usuario_rol, { estado: false }))
+      .rejects.toBeInstanceOf(exception);
+  });
+
+  it.each([new Error('database unavailable'), dbError('08006')])(
+    'UR14: conserva errores inesperados al actualizar (%s)', async (error) => {
+      repo.findOneBy.mockResolvedValue(assignment);
+      repo.save.mockRejectedValue(error);
+      await expect(service.update(assignment.id_usuario_rol, { estado: false })).rejects.toBe(error);
+    },
+  );
 });
