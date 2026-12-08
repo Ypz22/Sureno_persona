@@ -2,9 +2,9 @@ name: CI - Backend Persona
 
 on:
   push:
-    branches: [dev, dev-luis, tests, main]
+    branches: [dev-luis, main]
   pull_request:
-    branches: [pruebas, master]
+    branches: [pruebas]
   workflow_dispatch:
 
 permissions:
@@ -54,14 +54,14 @@ jobs:
         working-directory: backend
 
     env:
-      DB_TEST_PASSWORD: ${{ secrets.DB_TEST_PASSWORD }}
+      DB_TEST_PASSWORD: postgres_test
 
     services:
       postgres:
         image: postgres:17
         env:
           POSTGRES_USER: biblioteca_test
-          POSTGRES_PASSWORD: ${{ secrets.DB_TEST_PASSWORD }}
+          POSTGRES_PASSWORD: postgres_test
           POSTGRES_DB: biblioteca_test_db
         ports:
           - 5435:5432
