@@ -5,9 +5,9 @@ Este cambio de documentacion permite ejecutar nuevamente el pipeline mediante un
 ## Capturas del pull request
 
 1. Abrir la pestana **Checks** del PR y capturar el resultado de `validar-backend` e `integracion-postgresql`.
-2. En `validar-backend`, capturar los pasos **Validar lint**, **Pruebas unitarias y cobertura completa del backend** y **Compilar backend NestJS**.
+2. En `validar-backend`, capturar los pasos **Validar lint**, **Pruebas unitarias y cobertura de PersonaService y RolService** y **Compilar backend NestJS**.
 3. En `integracion-postgresql`, capturar **Ejecutar pruebas de integracion de Persona y Rol**.
-4. En el resumen del workflow, comprobar que este disponible el artefacto `cobertura-backend`.
+4. En el resumen del workflow, comprobar que este disponible el artefacto `cobertura-persona-rol`.
 
 ## Resultados esperados
 

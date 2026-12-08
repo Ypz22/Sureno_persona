@@ -21,7 +21,7 @@ jobs:
         run: npm ci
       - name: Validar lint
         run: npm run lint
-      - name: Pruebas unitarias y cobertura completa del backend
+      - name: Pruebas unitarias y cobertura de PersonaService y RolService
         run: npm run test:cov
       - name: Compilar backend NestJS
         run: npm run build
@@ -29,7 +29,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cobertura-backend
+          name: cobertura-persona-rol
           path: coverage/
           if-no-files-found: warn
 

@@ -38,7 +38,7 @@ npm run test:integration
 
 ## GitHub Actions
 
-`validar-backend` ejecuta lint, unitarias con cobertura de todo el backend y umbral obligatorio del 100 % en sentencias, ramas, funciones y lineas y compilación. Guarda el artefacto `cobertura-backend`. Después, `integracion-postgresql` levanta PostgreSQL 17 y ejecuta las dos suites usando el secreto `DB_TEST_PASSWORD`.
+`validar-backend` ejecuta lint, unitarias con cobertura de todo el backend y umbral obligatorio del 100 % en sentencias, ramas, funciones y lineas y compilación. Guarda el artefacto `cobertura-persona-rol`. Después, `integracion-postgresql` levanta PostgreSQL 17 y ejecuta las dos suites usando el secreto `DB_TEST_PASSWORD`.
 
 La configuración actual cubre integración continua. El despliegue automático requiere definir un servidor o plataforma de destino.
 
