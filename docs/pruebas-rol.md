@@ -13,7 +13,7 @@ Rol utiliza el esquema `rol_integration_test`. La prueba de borrado con asignaci
 
 ```bash
 npm run lint
-npm run test:unit -- --coverage --collectCoverageFrom='src/{persona,rol}/*.service.ts'
+npm run test:cov
 npm run build
 ```
 
@@ -38,7 +38,7 @@ npm run test:integration
 
 ## GitHub Actions
 
-`validar-backend` ejecuta lint, unitarias con cobertura de ambos servicios y compilación. Guarda el artefacto `cobertura-persona-rol`. Después, `integracion-postgresql` levanta PostgreSQL 17 y ejecuta las dos suites usando el secreto `DB_TEST_PASSWORD`.
+`validar-backend` ejecuta lint, unitarias con cobertura de todo el backend y umbral obligatorio del 100 % en sentencias, ramas, funciones y lineas y compilación. Guarda el artefacto `cobertura-backend`. Después, `integracion-postgresql` levanta PostgreSQL 17 y ejecuta las dos suites usando el secreto `DB_TEST_PASSWORD`.
 
 La configuración actual cubre integración continua. El despliegue automático requiere definir un servidor o plataforma de destino.
 
@@ -46,23 +46,22 @@ La configuración actual cubre integración continua. El despliegue automático 
 
 ```bash
 git status
-git add .github/workflows/ci.yml backend/package.json backend/eslint.config.mjs backend/src/persona/persona.integration.spec.ts backend/src/rol/rol.service.spec.ts backend/src/rol/rol.integration.spec.ts docs/pruebas-rol.md docs/superpowers/plans/2026-12-08-pruebas-rol.md
-git commit -m "ci: agregar lint y pruebas de integracion para Rol"
-git push -u origin pruebas-rol
-gh pr create --base main --head pruebas-rol --title "Agregar lint y pruebas de Rol" --body "Agrega cobertura unitaria e integracion PostgreSQL de Rol y configura CI para Persona y Rol."
+git add .github/workflows/ci.yml backend/package.json backend/src/usuario-rol/usuario-rol.service.spec.ts backend/test/app.module.spec.ts backend/test/crud.controllers.spec.ts backend/test/main.spec.ts backend/test/usuario-rol.entity.spec.ts docs/pruebas-rol.md docs/evidencia-ci-rol.md
+git commit -m "test: completar cobertura del backend al 100 por ciento"
+git push origin evidencia-ci-rol
 ```
 
-La rama parte de `pruebas-yepez`. Si el PR de esa rama hacia `main` sigue abierto, este PR también incluirá sus cambios hasta que se integren.
+Estos cambios actualizan la rama `evidencia-ci-rol` y su PR #6 hacia `main`. La funcionalidad de Rol ya se integro mediante el PR #5.
 
 ## Verificación local
 
 Verificado el 8 de diciembre de 2026:
 
 - Lint general y de Rol: correctos.
-- Unitarias: 44 pruebas aprobadas; 17 de Rol.
-- Cobertura de PersonaService y RolService: 100 % en sentencias, ramas, funciones y líneas.
+- Unitarias: 75 pruebas aprobadas; 17 de Rol. Incluye rutas HTTP, configuracion y arranque.
+- Cobertura de todos los archivos de produccion en src/: 100 % en sentencias, ramas, funciones y lineas. Se excluyen del denominador solo los archivos de pruebas (*.spec.ts).
 - Integración sobre PostgreSQL 17 temporal: 13 pruebas aprobadas; 11 de Rol y 2 de Persona.
-- Suite completa: 57 pruebas aprobadas en 7 suites.
+- Suite completa: 88 pruebas aprobadas en 11 suites.
 - Compilación: correcta.
 
 El contenedor temporal se eliminó tras la verificación. Los checks remotos se ejecutarán cuando se suba la rama o se abra el PR.
