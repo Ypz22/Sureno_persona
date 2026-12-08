@@ -1,3 +1,5 @@
+# Sureno_persona
+
 # Sistema Bibliotecario — Laboratorio 01
 
 Primer incremento funcional: esquema inicial de identidad y API REST para administrar personas.
