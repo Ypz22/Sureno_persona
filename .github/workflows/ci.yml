@@ -4,7 +4,7 @@ on:
   push:
     branches: [dev-luis, main]
   pull_request:
-    branches: [pruebas]
+    branches: [pruebas, main]
   workflow_dispatch:
 
 permissions:
