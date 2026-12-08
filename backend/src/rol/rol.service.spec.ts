@@ -68,4 +68,34 @@ describe('RolService', () => {
     repo.findOneBy.mockResolvedValue(rol); repo.remove.mockRejectedValue(dbError('23503'));
     await expect(service.remove(rol.id_rol)).rejects.toBeInstanceOf(ConflictException);
   });
+
+  it.each([new Error('database unavailable'), dbError('23503')])(
+    'R12: propaga errores no relacionados con duplicados al crear (%s)',
+    async (error) => {
+      repo.create.mockReturnValue(rol);
+      repo.save.mockRejectedValue(error);
+
+      await expect(service.create(dto)).rejects.toBe(error);
+    },
+  );
+
+  it.each([new Error('database unavailable'), dbError('23503')])(
+    'R13: propaga errores no relacionados con duplicados al actualizar (%s)',
+    async (error) => {
+      repo.findOneBy.mockResolvedValue(rol);
+      repo.save.mockRejectedValue(error);
+
+      await expect(service.update(rol.id_rol, { estado: false })).rejects.toBe(error);
+    },
+  );
+
+  it.each([new Error('database unavailable'), dbError('23505')])(
+    'R14: propaga errores no relacionados con asignaciones al eliminar (%s)',
+    async (error) => {
+      repo.findOneBy.mockResolvedValue(rol);
+      repo.remove.mockRejectedValue(error);
+
+      await expect(service.remove(rol.id_rol)).rejects.toBe(error);
+    },
+  );
 });

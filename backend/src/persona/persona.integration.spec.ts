@@ -35,7 +35,7 @@ describe('PersonaService - Integracion', () => {
                 TypeOrmModule.forRoot({
                     type: 'postgres',
                     host: '127.0.0.1',
-                    port: 5435,
+                    port: Number(process.env.DB_TEST_PORT ?? 5435),
                     username: 'biblioteca_test',
                     password,
                     database: 'biblioteca_test_db',
