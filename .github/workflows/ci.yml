@@ -19,18 +19,44 @@ jobs:
           cache-dependency-path: "backend/package-lock.json"
       - name: Instalar dependencias
         run: npm ci
-      - name: Validar lint
+      - name: Persona - Lint
+        run: npm run lint:persona
+      - name: Rol - Lint
+        run: npm run lint:rol
+      - name: Backend completo - Lint
         run: npm run lint
-      - name: Pruebas unitarias y cobertura de PersonaService y RolService
-        run: npm run test:cov
+      - name: Persona - Pruebas unitarias
+        run: npm run test:unit:persona
+      - name: Rol - Pruebas unitarias
+        run: npm run test:unit:rol
+      - name: Persona - Cobertura de PersonaService al 100 por ciento
+        run: npm run test:cov:persona
+      - name: Rol - Cobertura de RolService al 100 por ciento
+        run: npm run test:cov:rol
+      - name: Backend completo - Pruebas unitarias y cobertura al 100 por ciento
+        run: npm run test:cov -- --coverageDirectory=../coverage/backend
       - name: Compilar backend NestJS
         run: npm run build
-      - name: Guardar reporte de cobertura
+      - name: Persona - Guardar reporte de cobertura
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cobertura-persona-rol
-          path: coverage/
+          name: cobertura-persona
+          path: coverage/persona/
+          if-no-files-found: warn
+      - name: Rol - Guardar reporte de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-rol
+          path: coverage/rol/
+          if-no-files-found: warn
+      - name: Backend completo - Guardar reporte de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-backend
+          path: coverage/backend/
           if-no-files-found: warn
 
   integracion-postgresql:
@@ -75,30 +101,32 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      - name: Ejecutar pruebas de integracion de Persona y Rol
-        run: npm run test:integration
+      - name: Persona - Pruebas de integracion con PostgreSQL
+        run: npm run test:integration:persona
+      - name: Rol - Pruebas de integracion con PostgreSQL
+        run: npm run test:integration:rol
 
-  primera-version-estable:
+  segunda-version-estable:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [validar-backend, integracion-postgresql]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     concurrency:
-      group: primera-version-estable-v1.0.0
+      group: segunda-version-estable-v2.0.0
       cancel-in-progress: false
     steps:
       - name: Descargar codigo e historial de tags
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - name: Crear tag v1.0.0 de la primera version estable
+      - name: Crear tag v2.0.0 de la segunda version estable
         run: |
-          if git show-ref --verify --quiet refs/tags/v1.0.0; then
-            echo "El tag v1.0.0 ya existe; se conserva la version publicada."
+          if git show-ref --verify --quiet refs/tags/v2.0.0; then
+            echo "El tag v2.0.0 ya existe; se conserva la version publicada."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -a v1.0.0 "$GITHUB_SHA" -m "Primera version estable"
-          git push origin refs/tags/v1.0.0
+          git tag -a v2.0.0 "$GITHUB_SHA" -m "Segunda version estable"
+          git push origin refs/tags/v2.0.0

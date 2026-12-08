@@ -11,14 +11,19 @@
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
     "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\"",
+    "lint:persona": "eslint \"src/persona/**/*.ts\"",
     "lint:rol": "eslint \"src/rol/**/*.ts\"",
     "test": "jest",
     "test:unit": "npm test -- --runInBand --testPathIgnorePatterns='\\.integration\\.spec\\.ts$'",
     "test:integration": "npm test -- --runInBand --testRegex='\\.integration\\.spec\\.ts$'",
+    "test:unit:persona": "npm run test:unit -- --runTestsByPath src/persona/persona.service.spec.ts",
+    "test:integration:persona": "npm run test:integration -- --runTestsByPath src/persona/persona.integration.spec.ts",
     "test:unit:rol": "npm run test:unit -- --runTestsByPath src/rol/rol.service.spec.ts",
     "test:integration:rol": "npm run test:integration -- --runTestsByPath src/rol/rol.integration.spec.ts",
     "test:watch": "jest --watch",
-    "test:cov": "npm run test:unit -- --coverage"
+    "test:cov": "npm run test:unit -- --coverage",
+    "test:cov:persona": "npm run test:unit:persona -- --coverage --collectCoverageFrom=src/persona/persona.service.ts --coverageDirectory=../coverage/persona",
+    "test:cov:rol": "npm run test:unit:rol -- --coverage --collectCoverageFrom=src/rol/rol.service.ts --coverageDirectory=../coverage/rol"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
