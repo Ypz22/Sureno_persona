@@ -1,6 +1,8 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
+import { AuthGuard } from '@nestjs/passport';
 import * as request from 'supertest';
+import { RolesGuard } from '../src/auth/roles.guard';
 import { PersonaController } from '../src/persona/persona.controller';
 import { PersonaService } from '../src/persona/persona.service';
 import { RolController } from '../src/rol/rol.controller';
@@ -36,7 +38,10 @@ describe.each(resources)('API /$path', ({ path, dto, idField }) => {
       providers: resources.map((resource) => ({
         provide: resource.token, useValue: service,
       })),
-    }).compile();
+    })
+      .overrideGuard(AuthGuard('jwt')).useValue({ canActivate: () => true })
+      .overrideGuard(RolesGuard).useValue({ canActivate: () => true })
+      .compile();
     app = modulo.createNestApplication();
     app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
     await app.init();

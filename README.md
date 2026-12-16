@@ -49,7 +49,7 @@ Se validan DTOs, UUID, nombres de rol y duplicidad de identificaciones/nombres/p
 
 ## Git
 
-Flujo previsto: commit inicial en `master`, ramas `pruebas` y `desarrollo`, trabajo incremental en `desarrollo`, integración y verificación en `pruebas`, y promoción a `master` solo al aprobar las verificaciones. Publicación remota pendiente de autorización.
+El flujo del repositorio usa `jefferson-dev` para desarrollo, `pruebas-yepez` para pruebas y `main` como rama estable. El Laboratorio 04 publica `v0.3.0` después de aprobar lint, cobertura, regresión PostgreSQL y autenticación HTTP.
 
 ## Pruebas realizadas
 
@@ -60,3 +60,26 @@ Flujo previsto: commit inicial en `master`, ramas `pruebas` y `desarrollo`, trab
 - CRUD de Rol y UsuarioRol verificado por HTTP contra PostgreSQL: altas, consultas, PATCH, duplicidad (409), FK inválida (400), restricción FK al borrar rol (409), DELETE y 404 posterior. Los datos temporales se limpiaron y se comprobó que no quedaron registros QA.
 - El CRUD de Persona fue comprobado previamente con `curl` y PostgreSQL.
 - Laboratorio 02: `docs/lab02_evidencias.md`; evidencia de Rol/UsuarioRol: `docs/lab03_roles_evidencias.md`; evidencia del Laboratorio 01: `database/evidencias.md`.
+
+## Laboratorio 04: identidad y JWT
+
+Implementa registro transaccional, verificación por OTP en Mailpit, login con JWT de 30 minutos y autorización administrativa para Persona, Rol y UsuarioRol. El OTP vence en 10 minutos, admite cinco intentos y se guarda como HMAC-SHA-256.
+
+Desde la raíz, con Docker Desktop iniciado y los secretos locales configurados en `.env`:
+
+```bash
+bash scripts/lab04/preparar.sh
+bash scripts/lab04/verificar.sh todo
+```
+
+Para iniciar la API, desde `backend/`, ejecutar `npm run start:dev`. La aplicación lee `backend/.env` y completa las variables faltantes desde `.env` de la raíz; el entorno del proceso tiene prioridad.
+
+Con la API disponible en `http://localhost:3000`, ejecutar en otra terminal:
+
+```bash
+node scripts/lab04/demo.mjs --pausa
+```
+
+La demostración usa datos ficticios nuevos, comprueba F01–F18, el CRUD administrativo y el reenvío. Lee el OTP del Mailpit local y pausa para capturas sin mostrar JWT ni secretos. Conserva las cuentas de demostración como evidencia; elimina los recursos temporales del CRUD.
+
+Las instrucciones de capturas están en [docs/lab04_capturas.md](docs/lab04_capturas.md); los resultados de validación, en [docs/lab04_evidencias.md](docs/lab04_evidencias.md). La promoción local autorizada se realiza con `bash scripts/lab04/promover-admin.sh USERNAME`.
