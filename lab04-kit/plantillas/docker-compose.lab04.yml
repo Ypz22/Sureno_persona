@@ -5,4 +5,4 @@ services:
     restart: unless-stopped
     ports:
       - '127.0.0.1:8025:8025' # interfaz de correos
-      - '127.0.0.1:1025:1025' # SMTP desde NestJS ejecutado en Windows
+      - '127.0.0.1:1025:1025' # SMTP desde NestJS ejecutado en el host (macOS o Windows)
