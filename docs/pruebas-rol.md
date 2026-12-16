@@ -17,11 +17,15 @@ npm run test:cov
 npm run build
 ```
 
-Solo Rol:
+Por separado:
 
 ```bash
+npm run lint:persona
+npm run test:unit:persona
+npm run test:cov:persona
 npm run lint:rol
-npm run test:unit:rol -- --coverage --collectCoverageFrom=src/rol/rol.service.ts
+npm run test:unit:rol
+npm run test:cov:rol
 ```
 
 Con PostgreSQL de pruebas activo, configurar la contraseña en zsh sin mostrarla en pantalla:
@@ -30,6 +34,7 @@ Con PostgreSQL de pruebas activo, configurar la contraseña en zsh sin mostrarla
 read -s 'DB_TEST_PASSWORD?Contraseña de PostgreSQL: '
 echo
 export DB_TEST_PASSWORD
+npm run test:integration:persona
 npm run test:integration:rol
 npm run test:integration
 ```
@@ -38,20 +43,13 @@ npm run test:integration
 
 ## GitHub Actions
 
-`validar-backend` ejecuta lint, unitarias con cobertura de todo el backend y umbral obligatorio del 100 % en sentencias, ramas, funciones y lineas y compilación. Guarda el artefacto `cobertura-persona-rol`. Después, `integracion-postgresql` levanta PostgreSQL 17 y ejecuta las dos suites usando el secreto `DB_TEST_PASSWORD`.
+`validar-backend` ejecuta lint, unitarias con cobertura de todo el backend y umbral obligatorio del 100 % en sentencias, ramas, funciones y lineas y compilación. Diferencia lint, unitarias y cobertura de Persona y Rol en pasos independientes. Guarda `cobertura-persona` y `cobertura-rol` para los servicios y `cobertura-backend` para todos los archivos de produccion, en directorios separados. Después, `integracion-postgresql` levanta PostgreSQL 17 y ejecuta cada suite en su propio paso usando el secreto `DB_TEST_PASSWORD`.
 
 La configuración actual cubre integración continua. El despliegue automático requiere definir un servidor o plataforma de destino.
 
-## Guardar y subir desde la raíz del proyecto
+## Flujo de publicacion
 
-```bash
-git status
-git add .github/workflows/ci.yml backend/package.json backend/src/usuario-rol/usuario-rol.service.spec.ts backend/test/app.module.spec.ts backend/test/crud.controllers.spec.ts backend/test/main.spec.ts backend/test/usuario-rol.entity.spec.ts docs/pruebas-rol.md docs/evidencia-ci-rol.md
-git commit -m "test: completar cobertura del backend al 100 por ciento"
-git push origin evidencia-ci-rol
-```
-
-Estos cambios actualizan la rama `evidencia-ci-rol` y su PR #6 hacia `main`. La funcionalidad de Rol ya se integro mediante el PR #5.
+Los cambios se promueven mediante PR desde `jefferson-dev` hacia `pruebas-yepez` y desde pruebas hacia `main`. En la segunda version estable, el push a main con ambos checks aprobados crea el tag anotado `v2.0.0`, sin modificar el tag `v1.0.0` existente. El PR final queda abierto para revision.
 
 ## Verificación local
 

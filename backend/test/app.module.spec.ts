@@ -1,4 +1,5 @@
 import { ConfigService } from '@nestjs/config';
+import { JwtService } from '@nestjs/jwt';
 import { Test } from '@nestjs/testing';
 import { DataSource } from 'typeorm';
 import { AppModule } from '../src/app.module';
@@ -26,7 +27,10 @@ describe('AppModule', () => {
     const values: Record<string, string | number | undefined> = config;
     const modulo = await Test.createTestingModule({ imports: [AppModule] })
       .overrideProvider(ConfigService)
-      .useValue({ get: (key: string, fallback?: unknown) => values[key] ?? fallback })
+      .useValue({
+        get: (key: string, fallback?: unknown) => values[key] ?? fallback,
+        getOrThrow: (key: string) => values[key] ?? 'test-jwt-secret',
+      })
       .overrideProvider(DataSource)
       .useValue({ entityMetadatas: [], options: { type: 'postgres' }, getRepository: () => ({}) })
       .compile();
@@ -38,6 +42,10 @@ describe('AppModule', () => {
       expect(modulo.get(PersonaController)).toBeInstanceOf(PersonaController);
       expect(modulo.get(RolController)).toBeInstanceOf(RolController);
       expect(modulo.get(UsuarioRolController)).toBeInstanceOf(UsuarioRolController);
+      const jwt = modulo.get(JwtService);
+      const token = await jwt.signAsync({ sub: 'test-user', username: 'test_user' });
+      const payload = jwt.verify<{ iat: number; exp: number }>(token);
+      expect(payload.exp - payload.iat).toBe(1800);
     } finally {
       await modulo.close();
     }
